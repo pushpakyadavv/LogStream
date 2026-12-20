@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LogStream 50K · Zero-Jank Virtualized Terminal</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<main class="terminal" role="application" aria-label="LogStream 50K terminal">
+  <!-- ── TOP BAR: title + stats ─────────────────────────────── -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="dot"></span>
+      <strong>LogStream</strong><span class="badge">50K</span>
+    </div>
+    <div class="stats" id="stats">
+      <span class="stat">Total <output id="statTotal">0</output></span>
+      <span class="stat">Filtered <output id="statFiltered">0</output></span>
+      <span class="stat">DOM <output id="statDom">0</output></span>
+      <span class="stat">FPS <output id="statFps">—</output></span>
+    </div>
+    <div class="controls">
+      <button id="btnPause" class="pill" aria-pressed="false">⏸ Pause</button>
+      <button id="btnClear" class="pill ghost">✕ Clear</button>
+    </div>
+  </header>
+
+  <!-- ── FILTER + SEARCH BAR ────────────────────────────────── -->
+  <section class="toolbar" aria-label="Filter and search">
+    <div class="level-filters" role="group" aria-label="Log level filters">
+      <button class="level-btn active" data-level="ALL">ALL</button>
+      <button class="level-btn" data-level="INFO">INFO</button>
+      <button class="level-btn" data-level="WARN">WARN</button>
+      <button class="level-btn" data-level="ERROR">ERROR</button>
+      <button class="level-btn" data-level="DEBUG">DEBUG</button>
+    </div>
+
+    <form class="search-form" id="searchForm" role="search">
+      <input id="searchInput" type="search"
+             placeholder="search keyword…  (regex: /pattern/)" />
+      <span class="match-count" id="matchCount">0 matches</span>
+      <button type="button" id="btnPrev" class="pill">◀ Prev</button>
+      <button type="button" id="btnNext" class="pill">Next ▶</button>
+    </form>
+  </section>
+
+  <!-- ── SCROLLABLE VIEWPORT ────────────────────────────────── -->
+  <section class="viewport" id="viewport" tabindex="0" aria-label="Log output">
+    <div class="spacer" id="spacer">
+      <div class="slice" id="slice">
+        <!-- .log-row nodes are injected/updated here — max 60 -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FLOATING "JUMP TO LATEST" ──────────────────────────── -->
+  <button id="btnJumpLatest" class="jump-latest hidden">
+    ⤓ Jump to Latest
+  </button>
+
+  <!-- ── FOOTER HINT ────────────────────────────────────────── -->
+  <footer class="hint">
+    scroll to pause auto-follow · click a level to filter · use Next/Prev to jump to matches · Esc clears search
+  </footer>
+</main>
+
+<script src="generator.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
